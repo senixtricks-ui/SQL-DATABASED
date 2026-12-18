@@ -1,0 +1,97 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE Customers(
+    customer_id INTEGER Primary Key,
+    customer_name TEXT NOT NULL,
+    email TEXT UNIQUE
+);
+CREATE TABLE Products(
+    product_id INTEGER PRIMARY KEY,
+    product_name TEXT NOT NULL,
+    price REAL NOT NULL CHECK (price >= 0)    
+);
+
+CREATE TABLE Orders (
+    order_id INTEGER PRIMARY KEY,
+    order_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    qaulity INTEGER NOT NULL CHECK (quantity > 0),
+    REFERENCES Orders(order_id),
+    FOREIGN KEY(product_id)
+    REFERENCES Product(product_id)
+);
+
+INSERT INTO Customers VALUES
+(1, 'Charlie', 'Charlie@gmail.com'),
+(2, 'Micheal', 'Micheal@gmail.com'),
+(3, 'Jack', 'Jack@gmail.com');
+
+INSERT INTO Products VALUES
+(1, 'Tacos', 4.50),
+(2, 'Jarritos', 2.00),
+
+INSERT INTO Orders VALUES
+(1,2, '2026-12-18'),
+(1,1, '2026-12-15');
+
+INSERT INTO Order_Items Values
+(1, 2, 1, 2),
+(1, 2, 1, 2),
+(1, 2, 1, 2),
+(1, 2, 1, 2);
+
+SELECT * FROM Customers;
+
+SELECT * FROM Products;
+
+SELECT
+Orders.order_id,
+Customers.Customer_name,
+Products.Product_name,
+Order_Items.quantity,
+Products.price,
+Order_Items.quantity * Products.price AS subtotal
+
+FROM Order_Items
+JOIN Orders
+ON Order_Items.order_id = Orders, Orders.order_id
+
+JOIN Customers
+ON Orders.customer_id = Customers.Customer_id
+
+JOIN Products
+ON Order_Items.product_id = products.product_id;
+
+SELECT
+Orders.order_id
+Customers.customer_name,
+SUM(Order_Items.Qauntity * Products.Price) AS total_price
+
+FROM Orders
+
+JOIN Customers
+On Orders.customer_id = Customer.customer_id
+
+Join Order_Items
+On Orders.Order_id = Order_Items.Order_id
+
+JOIN Products
+ON Order_Items.product_id = Product.product_id
+
+GROUP BY Orders.order_id, Customers.customers_name;
+
+UPDATE products
+SET price = 4.50
+Where product_id = 1;
+
+SELECT COUNT(*) AS total_customers
+FROM Customers;
+
+SELECT *
+FROM Products
+WHERE Price > 3.00;
+
+DELETE FROM Order_Items
+WHERE item_id = 2;
+
+SELECT * FROM Products;
